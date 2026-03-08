@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 180 20% 99%;
+    --foreground: 192 25% 14%;
+
+    --card: 180 15% 97%;
+    --card-foreground: 192 25% 14%;
+
+    --popover: 180 15% 97%;
+    --popover-foreground: 192 25% 14%;
+
+    --primary: 174 44% 56%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 180 18% 94%;
+    --secondary-foreground: 192 25% 20%;
+
+    --muted: 180 12% 93%;
+    --muted-foreground: 192 10% 46%;
+
+    --accent: 174 44% 56%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 174 20% 85%;
+    --input: 174 20% 85%;
+    --ring: 174 44% 56%;
+
+    --radius: 0.5rem;
+
+    --tiffany: 174 44% 56%;
+    --tiffany-light: 174 40% 75%;
+    --tiffany-dark: 174 50% 38%;
+    --tiffany-bg: 174 30% 95%;
+    --cream: 180 15% 96%;
+    --cream-dark: 180 10% 91%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 174 44% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-heading {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .font-body {
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .text-tiffany {
+    color: hsl(var(--tiffany));
+  }
+
+  .bg-tiffany {
+    background-color: hsl(var(--tiffany));
+  }
+
+  .bg-cream {
+    background-color: hsl(var(--cream));
+  }
+
+  .bg-cream-dark {
+    background-color: hsl(var(--cream-dark));
+  }
+
+  .border-tiffany {
+    border-color: hsl(var(--tiffany));
+  }
+
+  .gradient-tiffany {
+    background: linear-gradient(135deg, hsl(var(--tiffany-dark)), hsl(var(--tiffany)), hsl(var(--tiffany-light)));
+  }
+
+  .btn-gold {
+    @apply gradient-tiffany text-primary-foreground font-body font-medium tracking-wider px-8 py-3 rounded-sm transition-all duration-300;
+  }
+
+  .btn-gold:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px hsl(var(--tiffany) / 0.4);
+  }
+
+  .btn-outline-gold {
+    @apply border border-tiffany text-tiffany bg-transparent font-body font-medium tracking-wider px-8 py-3 rounded-sm transition-all duration-300;
+  }
+
+  .btn-outline-gold:hover {
+    @apply bg-tiffany text-primary-foreground;
+  }
+
+  .section-title {
+    @apply font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground;
+  }
+
+  .section-subtitle {
+    @apply font-body text-sm md:text-base tracking-[0.2em] uppercase text-muted-foreground mt-2;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(to right, hsl(var(--foreground) / 0.5) 0%, transparent 60%);
+  }
+
+  .luxury-card {
+    background: linear-gradient(145deg, hsl(180 20% 99%) 0%, hsl(174 25% 95%) 40%, hsl(180 15% 97%) 100%);
+    border: 1px solid hsl(174 30% 88% / 0.6);
+    box-shadow:
+      0 4px 20px hsl(174 40% 50% / 0.08),
+      0 1px 3px hsl(174 40% 50% / 0.06),
+      inset 0 1px 0 hsl(0 0% 100% / 0.7);
+  }
+
+  .luxury-card-gold {
+    background: linear-gradient(160deg, hsl(45 30% 98%) 0%, hsl(40 25% 95%) 30%, hsl(174 20% 96%) 70%, hsl(180 15% 97%) 100%);
+    border: 1px solid hsl(45 30% 85% / 0.5);
+    box-shadow:
+      0 8px 32px hsl(45 40% 50% / 0.1),
+      0 2px 8px hsl(174 40% 50% / 0.06),
+      inset 0 1px 0 hsl(45 50% 95% / 0.8);
+  }
+
+  .luxury-card-dark {
+    background: linear-gradient(150deg, hsl(192 20% 18%) 0%, hsl(174 25% 22%) 50%, hsl(192 20% 16%) 100%);
+    border: 1px solid hsl(174 30% 35% / 0.3);
+    box-shadow:
+      0 8px 32px hsl(0 0% 0% / 0.2),
+      0 2px 8px hsl(174 40% 50% / 0.1),
+      inset 0 1px 0 hsl(174 30% 40% / 0.15);
+  }
+
+  .luxury-header {
+    background-image: url('@/assets/bg-tiffany-showroom.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .luxury-header-classic {
+    background-image: url('@/assets/bg-showroom-classic.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .luxury-header::before,
+  .luxury-header-classic::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      hsl(192 25% 10% / 0.45) 0%,
+      hsl(180 20% 12% / 0.4) 50%,
+      hsl(192 25% 10% / 0.45) 100%
+    );
+    pointer-events: none;
+  }
+
+  .luxury-header::after,
+  .luxury-header-classic::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+      radial-gradient(1.5px 1.5px at 10% 20%, hsl(174 44% 56% / 0.4) 50%, transparent 50%),
+      radial-gradient(1px 1px at 30% 70%, hsl(174 40% 75% / 0.45) 50%, transparent 50%),
+      radial-gradient(2px 2px at 50% 40%, hsl(174 44% 56% / 0.3) 50%, transparent 50%),
+      radial-gradient(1.5px 1.5px at 70% 15%, hsl(174 40% 75% / 0.4) 50%, transparent 50%),
+      radial-gradient(1px 1px at 90% 55%, hsl(174 44% 56% / 0.35) 50%, transparent 50%),
+      radial-gradient(1.5px 1.5px at 20% 85%, hsl(174 44% 56% / 0.3) 50%, transparent 50%),
+      radial-gradient(1px 1px at 60% 90%, hsl(174 40% 75% / 0.4) 50%, transparent 50%),
+      radial-gradient(2px 2px at 80% 35%, hsl(174 40% 75% / 0.25) 50%, transparent 50%),
+      radial-gradient(1px 1px at 40% 10%, hsl(174 44% 56% / 0.35) 50%, transparent 50%),
+      radial-gradient(1.5px 1.5px at 95% 85%, hsl(174 44% 56% / 0.3) 50%, transparent 50%);
+    animation: sparkle-float 6s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  @keyframes sparkle-float {
+    0% { opacity: 0.6; transform: translateY(0); }
+    50% { opacity: 1; }
+    100% { opacity: 0.7; transform: translateY(-3px); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+}
